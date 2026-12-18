@@ -1,0 +1,215 @@
+{
+  "_sobre": "Trilha A0 -> A2 por 'chunks' (blocos prontos de fala). Cada unidade tem uma meta 'eu consigo...', frases-núcleo e sons que brasileiros costumam errar. O professor (Claude) gera as atividades em cima disso; o banco controla a revisão espaçada.",
+  "units": [
+    {
+      "id": "u01", "level": "A0", "title": "Oi, eu sou o Ricardo",
+      "can_do": "Cumprimentar, dizer meu nome e de onde sou",
+      "sounds": ["H aspirado em 'hi/hello' (não é R)", "'I'm' é uma sílaba só: /aɪm/"],
+      "chunks": [
+        {"en": "Hi!", "pt": "Oi!"},
+        {"en": "Hello, how are you?", "pt": "Olá, como você está?"},
+        {"en": "I'm fine, thanks.", "pt": "Estou bem, obrigado."},
+        {"en": "My name is Ricardo.", "pt": "Meu nome é Ricardo."},
+        {"en": "Nice to meet you.", "pt": "Prazer em te conhecer."},
+        {"en": "I'm from Brazil.", "pt": "Eu sou do Brasil."},
+        {"en": "I live in Caruaru.", "pt": "Eu moro em Caruaru."},
+        {"en": "See you later!", "pt": "Até mais!"}
+      ]
+    },
+    {
+      "id": "u02", "level": "A0", "title": "Socorro, não entendi!",
+      "can_do": "Pedir para repetir, falar devagar e dizer que não entendi",
+      "sounds": ["'slowly' sem colocar 'i' no fim do 's'", "'understand' com tônica no fim: under-STAND"],
+      "chunks": [
+        {"en": "Sorry?", "pt": "Como? (pedindo para repetir)"},
+        {"en": "Can you repeat, please?", "pt": "Pode repetir, por favor?"},
+        {"en": "Can you speak slowly?", "pt": "Pode falar devagar?"},
+        {"en": "I don't understand.", "pt": "Eu não entendo."},
+        {"en": "What does it mean?", "pt": "O que isso significa?"},
+        {"en": "How do you say 'saudade' in English?", "pt": "Como se diz 'saudade' em inglês?"},
+        {"en": "I'm learning English.", "pt": "Estou aprendendo inglês."},
+        {"en": "One more time, please.", "pt": "Mais uma vez, por favor."}
+      ]
+    },
+    {
+      "id": "u03", "level": "A0", "title": "Meu trabalho",
+      "can_do": "Dizer o que eu faço e onde trabalho",
+      "sounds": ["'software' = SOFT-wer (tônica no começo)", "'work' com R enrolado, sem 'uórki'", "não pôr 'i' no fim: 'web' e não 'webi'"],
+      "chunks": [
+        {"en": "I'm a software engineer.", "pt": "Eu sou engenheiro de software."},
+        {"en": "I work from home.", "pt": "Eu trabalho de casa."},
+        {"en": "I write code every day.", "pt": "Eu escrevo código todo dia."},
+        {"en": "I work with web apps.", "pt": "Eu trabalho com aplicações web."},
+        {"en": "What do you do?", "pt": "O que você faz (profissão)?"},
+        {"en": "I like my job.", "pt": "Eu gosto do meu trabalho."},
+        {"en": "I'm busy today.", "pt": "Estou ocupado hoje."},
+        {"en": "I have a meeting.", "pt": "Eu tenho uma reunião."}
+      ]
+    },
+    {
+      "id": "u04", "level": "A0", "title": "Números e horas",
+      "can_do": "Falar números, idade, telefone e que horas são",
+      "sounds": ["TH de 'three' e 'thirty': língua entre os dentes", "thirTEEN x THIRty (tônica muda!)"],
+      "chunks": [
+        {"en": "One, two, three, four, five.", "pt": "Um, dois, três, quatro, cinco."},
+        {"en": "I'm thirty-five years old.", "pt": "Eu tenho trinta e cinco anos."},
+        {"en": "What time is it?", "pt": "Que horas são?"},
+        {"en": "It's nine o'clock.", "pt": "São nove horas."},
+        {"en": "It's half past ten.", "pt": "São dez e meia."},
+        {"en": "My number is...", "pt": "Meu número é..."},
+        {"en": "Thirteen, not thirty.", "pt": "Treze, não trinta."},
+        {"en": "See you at eight.", "pt": "Te vejo às oito."}
+      ]
+    },
+    {
+      "id": "u05", "level": "A1", "title": "Família e casa",
+      "can_do": "Falar da minha família e de quem mora comigo",
+      "sounds": ["'wife' com W, não 'uáife'", "TH de 'brother', 'mother' (vibra: /ð/)"],
+      "chunks": [
+        {"en": "I'm married.", "pt": "Eu sou casado."},
+        {"en": "This is my wife.", "pt": "Essa é minha esposa."},
+        {"en": "I have a brother and a sister.", "pt": "Eu tenho um irmão e uma irmã."},
+        {"en": "My mother lives near me.", "pt": "Minha mãe mora perto de mim."},
+        {"en": "Do you have kids?", "pt": "Você tem filhos?"},
+        {"en": "We live in a house.", "pt": "Nós moramos numa casa."},
+        {"en": "This is my family.", "pt": "Essa é minha família."},
+        {"en": "She's very funny.", "pt": "Ela é muito engraçada."}
+      ]
+    },
+    {
+      "id": "u06", "level": "A1", "title": "Minha rotina",
+      "can_do": "Contar o que faço num dia normal",
+      "sounds": ["'-s' no fim do verbo: 'works', 'gets' (sem 'i')", "'usually' = IU-ju-a-li"],
+      "chunks": [
+        {"en": "I wake up at seven.", "pt": "Eu acordo às sete."},
+        {"en": "I have coffee in the morning.", "pt": "Eu tomo café de manhã."},
+        {"en": "I start work at nine.", "pt": "Eu começo a trabalhar às nove."},
+        {"en": "I have lunch at noon.", "pt": "Eu almoço ao meio-dia."},
+        {"en": "I usually go to bed late.", "pt": "Eu geralmente durmo tarde."},
+        {"en": "On weekends I relax.", "pt": "Nos fins de semana eu descanso."},
+        {"en": "She works a lot.", "pt": "Ela trabalha muito."},
+        {"en": "Every day is different.", "pt": "Todo dia é diferente."}
+      ]
+    },
+    {
+      "id": "u07", "level": "A1", "title": "Comida e padaria",
+      "can_do": "Pedir comida, dizer do que gosto e não gosto",
+      "sounds": ["'bread' = bréd (sem 'i' no fim)", "'I'd like' liga tudo: aɪd-laɪk"],
+      "chunks": [
+        {"en": "I'd like a coffee, please.", "pt": "Eu queria um café, por favor."},
+        {"en": "Can I have the menu?", "pt": "Pode me trazer o cardápio?"},
+        {"en": "How much is it?", "pt": "Quanto custa?"},
+        {"en": "I love bread and cake.", "pt": "Eu amo pão e bolo."},
+        {"en": "I don't like spicy food.", "pt": "Eu não gosto de comida apimentada."},
+        {"en": "It's delicious!", "pt": "Está delicioso!"},
+        {"en": "The check, please.", "pt": "A conta, por favor."},
+        {"en": "I'm hungry.", "pt": "Estou com fome."}
+      ]
+    },
+    {
+      "id": "u08", "level": "A1", "title": "Onde fica?",
+      "can_do": "Perguntar e entender direções simples",
+      "sounds": ["'right' com R retroflexo, não 'hái'", "'left' termina em T leve"],
+      "chunks": [
+        {"en": "Where is the bathroom?", "pt": "Onde fica o banheiro?"},
+        {"en": "Turn left.", "pt": "Vire à esquerda."},
+        {"en": "Turn right.", "pt": "Vire à direita."},
+        {"en": "Go straight ahead.", "pt": "Siga em frente."},
+        {"en": "Is it far?", "pt": "É longe?"},
+        {"en": "It's next to the bank.", "pt": "Fica ao lado do banco."},
+        {"en": "I'm lost.", "pt": "Estou perdido."},
+        {"en": "Thank you so much!", "pt": "Muito obrigado!"}
+      ]
+    },
+    {
+      "id": "u09", "level": "A1", "title": "Ontem (passado)",
+      "can_do": "Contar o que fiz ontem com frases curtas",
+      "sounds": ["'-ed' NÃO é 'éd': worked = workt, played = pleid", "só vira 'id' depois de T/D: wanted, needed"],
+      "chunks": [
+        {"en": "Yesterday I worked a lot.", "pt": "Ontem eu trabalhei muito."},
+        {"en": "I watched a movie.", "pt": "Eu assisti um filme."},
+        {"en": "I went to church.", "pt": "Eu fui à igreja."},
+        {"en": "I had a good day.", "pt": "Eu tive um bom dia."},
+        {"en": "I didn't sleep well.", "pt": "Eu não dormi bem."},
+        {"en": "What did you do?", "pt": "O que você fez?"},
+        {"en": "I fixed a bug.", "pt": "Eu corrigi um bug."},
+        {"en": "We played with the kids.", "pt": "Nós brincamos com as crianças."}
+      ]
+    },
+    {
+      "id": "u10", "level": "A1", "title": "Planos (futuro)",
+      "can_do": "Dizer o que vou fazer e combinar algo",
+      "sounds": ["'going to' vira 'gonna' na fala", "'I'll' = ail"],
+      "chunks": [
+        {"en": "I'm going to travel.", "pt": "Eu vou viajar."},
+        {"en": "Tomorrow I'll call you.", "pt": "Amanhã eu te ligo."},
+        {"en": "What are you doing this weekend?", "pt": "O que você vai fazer no fim de semana?"},
+        {"en": "Let's meet on Friday.", "pt": "Vamos nos encontrar na sexta."},
+        {"en": "Are you free tomorrow?", "pt": "Você está livre amanhã?"},
+        {"en": "Maybe next week.", "pt": "Talvez semana que vem."},
+        {"en": "Sounds good!", "pt": "Parece ótimo! / Fechado!"},
+        {"en": "I can't, sorry.", "pt": "Não posso, desculpa."}
+      ]
+    },
+    {
+      "id": "u11", "level": "A2", "title": "Daily de trabalho",
+      "can_do": "Dar um update rápido numa reunião (daily/standup)",
+      "sounds": ["'yesterday' = IÉS-ter-dei", "'blocked' = blókt (uma sílaba no fim)"],
+      "chunks": [
+        {"en": "Yesterday I worked on the login page.", "pt": "Ontem trabalhei na tela de login."},
+        {"en": "Today I'm going to fix the tests.", "pt": "Hoje vou corrigir os testes."},
+        {"en": "I'm blocked by the API.", "pt": "Estou travado por causa da API."},
+        {"en": "I opened a pull request.", "pt": "Eu abri um pull request."},
+        {"en": "Can you review my PR?", "pt": "Pode revisar meu PR?"},
+        {"en": "It's almost done.", "pt": "Está quase pronto."},
+        {"en": "I need more time.", "pt": "Preciso de mais tempo."},
+        {"en": "Nothing else from me.", "pt": "Só isso da minha parte."}
+      ]
+    },
+    {
+      "id": "u12", "level": "A2", "title": "Minha opinião",
+      "can_do": "Dizer o que acho, concordar e discordar com educação",
+      "sounds": ["'think' com TH surdo /θ/, não 'tink' nem 'fink'", "'agree' tônica no fim: a-GREE"],
+      "chunks": [
+        {"en": "I think it's a good idea.", "pt": "Acho que é uma boa ideia."},
+        {"en": "I agree with you.", "pt": "Concordo com você."},
+        {"en": "I'm not sure.", "pt": "Não tenho certeza."},
+        {"en": "In my opinion...", "pt": "Na minha opinião..."},
+        {"en": "That makes sense.", "pt": "Faz sentido."},
+        {"en": "I see your point, but...", "pt": "Entendo seu ponto, mas..."},
+        {"en": "What do you think?", "pt": "O que você acha?"},
+        {"en": "It depends.", "pt": "Depende."}
+      ]
+    },
+    {
+      "id": "u13", "level": "A2", "title": "Problemas e soluções",
+      "can_do": "Explicar um problema e pedir ajuda",
+      "sounds": ["'problem' = PRÓ-blem (sem 'a' no fim)", "'help' com H e L final escuro"],
+      "chunks": [
+        {"en": "I have a problem.", "pt": "Estou com um problema."},
+        {"en": "It doesn't work.", "pt": "Não funciona."},
+        {"en": "Could you help me?", "pt": "Você poderia me ajudar?"},
+        {"en": "I tried to restart it.", "pt": "Eu tentei reiniciar."},
+        {"en": "It happens every time.", "pt": "Acontece toda vez."},
+        {"en": "What should I do?", "pt": "O que eu deveria fazer?"},
+        {"en": "Let me check.", "pt": "Deixa eu ver."},
+        {"en": "It's fixed now.", "pt": "Agora está resolvido."}
+      ]
+    },
+    {
+      "id": "u14", "level": "A2", "title": "Contar uma história",
+      "can_do": "Contar algo que aconteceu, com começo, meio e fim",
+      "sounds": ["ligar palavras: 'and then' = én-dén", "'suddenly' = SÂ-den-li"],
+      "chunks": [
+        {"en": "Last year I...", "pt": "Ano passado eu..."},
+        {"en": "First, ...", "pt": "Primeiro, ..."},
+        {"en": "And then...", "pt": "E aí..."},
+        {"en": "Suddenly...", "pt": "De repente..."},
+        {"en": "In the end, it was great.", "pt": "No fim, foi ótimo."},
+        {"en": "I was so nervous.", "pt": "Eu estava muito nervoso."},
+        {"en": "You won't believe it!", "pt": "Você não vai acreditar!"},
+        {"en": "That's a long story.", "pt": "É uma longa história."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Professor de Inglês</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14120f; --card:#1f1b17; --card2:#2a241e; --line:#3a3229;
+  --ink:#f6efe6; --mute:#b3a796; --accent:#ffb347; --accent2:#ff7a59;
+  --ok:#5bd68a; --warn:#ffd25e; --bad:#ff6b6b; --en:#8fd3ff;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Lexend,system-ui,sans-serif;font-size:18px;line-height:1.4}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:600px;margin:0 auto;padding:16px 16px 120px}
+.hide{display:none!important}
+.row{display:flex;gap:10px;align-items:center}
+.spacer{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0}
+.muted{color:var(--mute);font-size:.85rem}
+.pill{background:var(--card2);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.9rem}
+.big-btn{width:100%;padding:20px;border-radius:var(--r);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1007;font-weight:800;font-size:1.2rem;box-shadow:0 8px 30px #ff7a5933}
+.big-btn:active{transform:scale(.98)}
+.ghost{padding:10px 14px;border-radius:12px;background:var(--card2);font-size:.9rem}
+.ghost:hover{background:var(--line)}
+h1{font-size:1.4rem;margin:0}
+h2{font-size:1.15rem;margin:0 0 6px}
+.en{color:var(--en)}
+
+/* home */
+.bar{height:10px;border-radius:99px;background:var(--card2);overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .5s}
+.units{display:grid;gap:8px}
+.unit{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card2)}
+.unit.locked{opacity:.4}
+.unit.current{outline:2px solid var(--accent)}
+.unit b{font-size:.75rem;color:var(--accent);min-width:28px}
+
+/* missão */
+.steps{display:flex;gap:6px;margin:6px 0 4px}
+.steps i{flex:1;height:8px;border-radius:99px;background:var(--card2)}
+.steps i.done{background:var(--ok)}
+.steps i.now{background:var(--accent)}
+.timer{font-variant-numeric:tabular-nums;font-weight:600}
+.timer.over{color:var(--accent2)}
+.stage{min-height:56vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px}
+.phrase{font-size:2rem;font-weight:800;line-height:1.2}
+.phrase.small{font-size:1.4rem}
+.trans{font-size:1.05rem;color:var(--mute)}
+.word{display:inline-block;margin:0 .15em;padding:0 .1em;border-radius:6px;transition:background .3s}
+.word.ok{color:var(--ok)} .word.fraca{color:var(--warn);text-decoration:underline wavy} .word.faltou{color:var(--bad);text-decoration:line-through}
+.score{font-size:3rem;font-weight:800}
+.mic{width:110px;height:110px;border-radius:50%;background:var(--accent);color:#1a1007;display:grid;place-items:center;box-shadow:0 0 0 0 #ffb34766;transition:transform .15s}
+.mic svg{width:46px;height:46px}
+.mic.rec{background:var(--accent2);animation:pulse 1.2s infinite}
+.mic.busy{background:var(--card2);color:var(--mute);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ff7a5988}100%{box-shadow:0 0 0 28px #ff7a5900}}
+.status{min-height:1.4em;color:var(--mute);font-size:.95rem}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd29a,var(--accent2) 60%,#7a2f1e);transition:transform .3s, filter .3s}
+.orb.listening{animation:breathe 1.6s infinite}
+.orb.thinking{filter:grayscale(.6) brightness(.8);animation:spin 2s linear infinite}
+.orb.speaking{animation:talkp .35s infinite alternate}
+@keyframes breathe{50%{transform:scale(1.07)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes talkp{to{transform:scale(1.05)}}
+.sub{font-size:1.15rem;max-width:520px}
+.you{font-size:.95rem;color:var(--mute);font-style:italic}
+.countdown{height:6px;width:100%;background:var(--card2);border-radius:99px;overflow:hidden}
+.countdown i{display:block;height:100%;background:var(--accent2)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ok);color:#06240f;font-weight:800;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s, transform .3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-8px)}
+.err{background:#3a1a1a;border-color:#6b2a2a}
+details summary{cursor:pointer;color:var(--mute)}
+input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit}
+.kbd{font-size:.75rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section id="home">
+    <div class="row">
+      <h1>Inglês do Ricardo</h1><span class="spacer"></span>
+      <span class="pill" id="streak" title="Dias seguidos">🔥 0</span>
+      <span class="pill" id="xp">⭐ 0</span>
+    </div>
+
+    <div class="card">
+      <div class="muted" id="unitLevel">Unidade</div>
+      <h2 id="unitTitle">…</h2>
+      <div class="muted" id="unitGoal"></div>
+      <div class="bar" style="margin-top:12px"><i id="unitBar" style="width:0"></i></div>
+      <div class="row muted" style="margin-top:6px"><span id="unitCount"></span><span class="spacer"></span><span id="dueCount"></span></div>
+    </div>
+
+    <button class="big-btn" id="startBtn">▶ Começar missão de 15 min</button>
+    <p class="muted" style="text-align:center" id="todayMsg"></p>
+
+    <div class="card">
+      <details>
+        <summary>A trilha (A0 → A2)</summary>
+        <div class="units" id="units" style="margin-top:12px"></div>
+      </details>
+    </div>
+    <div class="card">
+      <details id="notesBox">
+        <summary>O que a professora anotou sobre você</summary>
+        <ul id="notes" class="muted"></ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ MISSÃO ============ -->
+  <section id="mission" class="hide">
+    <div class="row">
+      <button class="ghost" id="quitBtn">✕</button>
+      <div class="spacer">
+        <div class="steps" id="steps"></div>
+      </div>
+      <span class="timer" id="timer">0:00</span>
+    </div>
+    <div style="margin-top:10px">
+      <h2 id="blockTitle"></h2>
+      <div class="muted" id="blockHint"></div>
+    </div>
+
+    <!-- frases: learn / review / challenge -->
+    <div class="stage" id="drill">
+      <div class="countdown hide" id="cd"><i id="cdBar"></i></div>
+      <div class="trans" id="dTop"></div>
+      <div class="phrase" id="dPhrase"></div>
+      <div class="score hide" id="dScore"></div>
+      <div class="status" id="dHeard"></div>
+      <button class="mic" id="dMic" aria-label="Falar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg></button>
+      <div class="status" id="dStatus">Toque no microfone (ou aperte Espaço)</div>
+      <div class="tools">
+        <button class="ghost" id="dPlay">🔊 Ouvir</button>
+        <button class="ghost" id="dSlow">🐢 Devagar</button>
+        <button class="ghost" id="dNext">Próxima →</button>
+      </div>
+    </div>
+
+    <!-- conversa -->
+    <div class="stage hide" id="talk">
+      <div class="orb" id="orb"></div>
+      <div class="status" id="tStatus"></div>
+      <div class="sub" id="tSub"></div>
+      <div class="you" id="tYou"></div>
+      <div class="tools">
+        <button class="ghost" id="tHands">🎧 Mãos-livres: ligado</button>
+        <button class="ghost" id="tMic">🎤 Falar</button>
+        <button class="ghost" id="tAgain">🔁 Repetir</button>
+        <button class="ghost" id="tHelp">🤔 Não entendi</button>
+        <button class="ghost" id="tType">⌨️</button>
+      </div>
+      <form id="tForm" class="hide" style="width:100%"><input type="text" id="tInput" placeholder="Escreva aqui (português ou inglês) e Enter"></form>
+    </div>
+
+    <div class="row" style="margin-top:10px">
+      <span class="kbd">Espaço = microfone</span><span class="spacer"></span>
+      <button class="ghost" id="skipBtn">Pular bloco ⏭</button>
+    </div>
+  </section>
+
+  <!-- ============ FIM ============ -->
+  <section id="done" class="hide">
+    <div class="stage">
+      <div style="font-size:4rem">🎉</div>
+      <h1>Missão cumprida!</h1>
+      <div class="score" id="fXp">+0 XP</div>
+      <div id="fStreak" class="pill">🔥 1 dia</div>
+      <div class="muted" id="fBest"></div>
+      <button class="big-btn" id="againBtn">Mais uma missão (15 min)</button>
+      <button class="ghost" id="homeBtn">Parar por hoje</button>
+    </div>
+  </section>
+
+  <div class="card err hide" id="errBox"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const show = (el, on=true) => el.classList.toggle('hide', !on);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+let STATE=null, PLAN=null, B=0, I=0, blockStart=0, timerInt=null, handsFree=true, lastSegments=[];
+let busy=false, cancelPrompt=null;
+
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1400); }
+function error(msg){ const e=$('errBox'); e.textContent=msg; show(e); setTimeout(()=>show(e,false),9000); }
+async function api(path, opts={}){
+  const r = await fetch(path, opts);
+  if(!r.ok){ let m=r.statusText; try{ m=(await r.json()).detail||m }catch{}; throw new Error(m); }
+  return r;
+}
+
+/* ---------------- áudio: tocar ---------------- */
+let currentAudio=null;
+function stopAudio(){ if(currentAudio){ currentAudio.pause(); currentAudio=null; } }
+function playUrl(url){ return new Promise(res=>{ stopAudio(); const a=new Audio(url); currentAudio=a; a.onended=a.onerror=()=>res(); a.play().catch(()=>res()); }); }
+const ttsCache={};
+async function say(text, lang='en', slow=false){
+  const k=lang+slow+text;
+  if(!ttsCache[k]){
+    const r=await api('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,lang,slow})});
+    ttsCache[k]=URL.createObjectURL(await r.blob());
+  }
+  await playUrl(ttsCache[k]);
+}
+async function playSegments(segs){
+  for(const s of segs){ await playUrl('data:audio/wav;base64,'+s.audio); }
+}
+
+/* ---------------- áudio: gravar com detecção de silêncio ---------------- */
+let stream=null, actx=null;
+async function getMic(){
+  if(stream) return stream;
+  stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+  actx = new AudioContext();
+  return stream;
+}
+/** Grava até você parar de falar (silêncio de ~1.2s). Retorna Blob ou null se não falou nada. */
+async function record({maxMs=12000, waitMs=8000, silenceMs=1200}={}){
+  const s=await getMic();
+  if(actx.state==='suspended') await actx.resume();
+  const src=actx.createMediaStreamSource(s), an=actx.createAnalyser(); an.fftSize=1024; src.connect(an);
+  const buf=new Float32Array(an.fftSize);
+  const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':'';
+  const rec=new MediaRecorder(s, mime?{mimeType:mime}:{}), chunks=[];
+  rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  let spoke=false, lastVoice=performance.now(); const t0=performance.now();
+  // calibra o ruído ambiente nos primeiros 300ms
+  let noise=0.01, calib=[];
+  return new Promise(resolve=>{
+    let manualStop=false;
+    cancelPrompt=()=>{ manualStop=true; };
+    rec.onstop=()=>{ src.disconnect(); cancelPrompt=null; resolve(spoke||manualStop&&chunks.length? new Blob(chunks,{type:rec.mimeType}) : null); };
+    rec.start(100);
+    const tick=()=>{
+      if(rec.state!=='recording') return;
+      an.getFloatTimeDomainData(buf); let rms=0; for(const v of buf) rms+=v*v; rms=Math.sqrt(rms/buf.length);
+      const now=performance.now();
+      if(now-t0<300){ calib.push(rms); noise=Math.max(0.008, calib.reduce((a,b)=>a+b,0)/calib.length); }
+      else if(rms>noise*2.8){ spoke=true; lastVoice=now; }
+      const end = manualStop || now-t0>maxMs || (spoke && now-lastVoice>silenceMs) || (!spoke && now-t0>waitMs);
+      if(end){ if(manualStop) spoke=spoke||chunks.length>0; rec.stop(); } else requestAnimationFrame(tick);
+    };
+    tick();
+  });
+}
+
+/* ---------------- home ---------------- */
+async function loadHome(){
+  STATE = await (await api('/api/state')).json();
+  const L=STATE.learner, u=STATE.unit, st=STATE.stats;
+  $('streak').textContent='🔥 '+L.streak; $('xp').textContent='⭐ '+L.xp;
+  $('unitLevel').textContent=`Unidade ${STATE.units.findIndex(x=>x.current)+1} de ${STATE.units.length} · nível ${u.level}`;
+  $('unitTitle').textContent=u.title; $('unitGoal').textContent='Meta: '+u.can_do;
+  const cur=STATE.units.find(x=>x.current); $('unitBar').style.width=cur.progress+'%';
+  $('unitCount').textContent=`${cur.seen}/${cur.total} frases vistas`;
+  $('dueCount').textContent= st.due? `${st.due} para revisar hoje`:'';
+  $('todayMsg').textContent = L.missions_today>=2 && L.last_day===new Date().toISOString().slice(0,10)
+     ? 'Já fez 30 min hoje. Mandou bem! Uma extra é bônus.' : `${st.learned} frases aprendidas · ${st.mastered} dominadas · ${st.missions} missões`;
+  $('units').innerHTML = STATE.units.map(x=>`<div class="unit ${x.locked?'locked':''} ${x.current?'current':''}"><b>${x.level}</b><div style="flex:1"><div>${x.title}</div><div class="muted">${x.can_do}</div></div><span class="muted">${x.progress}%</span></div>`).join('');
+  const n=await (await api('/api/notes')).json();
+  $('notes').innerHTML = n.notes.length? n.notes.map(t=>`<li>${t}</li>`).join('') : '<li>Ainda nada — faça a primeira missão.</li>';
+  showScreen('home');
+}
+function showScreen(id){ ['home','mission','done'].forEach(s=>show($(s), s===id)); }
+
+/* ---------------- missão ---------------- */
+async function startMission(){
+  $('startBtn').disabled=true; $('startBtn').textContent='Preparando…';
+  try{
+    try{ await getMic(); }catch{ error('Preciso de acesso ao microfone. Libere no navegador e tente de novo.'); return; }
+    PLAN = await (await api('/api/mission/start',{method:'POST'})).json();
+    B=0; showScreen('mission'); runBlock();
+  }catch(e){ error(e.message); }
+  finally{ $('startBtn').disabled=false; $('startBtn').textContent='▶ Começar missão de 15 min'; }
+}
+function renderSteps(){
+  $('steps').innerHTML = PLAN.blocks.map((b,i)=>`<i class="${i<B?'done':i===B?'now':''}" title="${b.title}"></i>`).join('');
+}
+function startTimer(minutes){
+  clearInterval(timerInt); blockStart=Date.now();
+  const total=minutes*60;
+  timerInt=setInterval(()=>{
+    const left=total-Math.floor((Date.now()-blockStart)/1000), t=Math.abs(left);
+    $('timer').textContent=(left<0?'+':'')+Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+    $('timer').classList.toggle('over', left<0);
+  },500);
+}
+const blockOver = () => (Date.now()-blockStart)/1000 > PLAN.blocks[B].minutes*60;
+
+async function runBlock(){
+  stopAudio(); if(cancelPrompt) cancelPrompt();
+  if(B>=PLAN.blocks.length) return finishMission();
+  const b=PLAN.blocks[B]; I=0; renderSteps(); startTimer(b.minutes);
+  $('blockTitle').textContent=b.title; $('blockHint').textContent=b.hint;
+  show($('drill'), b.type!=='talk'); show($('talk'), b.type==='talk');
+  const myB=B;
+  if(b.type==='talk') return runTalk(myB);
+  if(b.items[0]) renderItem(b, b.items[0]);
+  await say({review:'Aquecimento! Eu falo em português, você fala em inglês.',learn:'Frases novas. Escute e repita junto comigo.',challenge:'Desafio relâmpago! Responda rápido.'}[b.type],'pt');
+  if(B===myB) showItem();
+}
+function nextBlock(){ B++; runBlock(); }
+
+/* ---- exercícios de frase ---- */
+let tries=0;
+function renderItem(b, it){
+  const recall = b.type!=='learn';
+  show($('dScore'),false); $('dHeard').textContent=''; show($('cd'), b.type==='challenge');
+  $('dTop').textContent = recall? 'Como se diz em inglês:' : it.pt;
+  $('dPhrase').className='phrase'+(recall?' small':'');
+  $('dPhrase').innerHTML = recall? `“${it.pt}”` : `<span class="en">${it.en}</span>`;
+  $('dStatus').textContent = recall? 'Fale em inglês' : 'Escute e repita';
+}
+async function showItem(){
+  const b=PLAN.blocks[B]; if(!b || $('mission').classList.contains('hide')) return;
+  if(I>=b.items.length || (I>0 && blockOver() && b.type!=='learn')){ toast('Bloco concluído!'); await sleep(700); return nextBlock(); }
+  const it=b.items[I]; tries=0;
+  renderItem(b, it);
+  const recall = b.type!=='learn';
+  if(recall){ await say(it.pt,'pt'); } else { await say(it.en,'en'); }
+  if(PLAN.blocks[B]!==b || b.items[I]!==it) return;
+  listenItem();
+}
+async function listenItem(){
+  if(busy || !PLAN.blocks[B]) return;
+  const b=PLAN.blocks[B], it=b.items[I]; if(!it) return; busy=true;
+  const mic=$('dMic'); mic.className='mic rec'; $('dStatus').textContent='Ouvindo… fale!';
+  let next=null;
+  if(b.type==='challenge'){ const bar=$('cdBar'); bar.style.transition='none'; bar.style.width='100%'; requestAnimationFrame(()=>{ bar.style.transition='width 8s linear'; bar.style.width='0'; }); }
+  try{
+    const blob=await record({maxMs: b.type==='challenge'?8000:12000});
+    if(!blob){ $('dStatus').textContent='Não ouvi nada. Toque no microfone pra tentar de novo.'; return; }
+    mic.className='mic busy'; $('dStatus').textContent='Avaliando…';
+    const fd=new FormData(); fd.append('chunk_id',it.id); fd.append('mode', b.type==='learn'?'repeat':'recall'); fd.append('audio',blob,'a.webm');
+    const r=await (await api('/api/attempt',{method:'POST',body:fd})).json();
+    tries++;
+    $('dTop').textContent=it.pt;
+    $('dPhrase').className='phrase';
+    $('dPhrase').innerHTML=r.words.map(w=>`<span class="word ${w.status}">${w.word}</span>`).join(' ');
+    $('dScore').textContent=r.score; $('dScore').style.color = r.score>=85?'var(--ok)':r.score>=60?'var(--warn)':'var(--bad)'; show($('dScore'));
+    $('dHeard').textContent = r.heard? `Entendi: “${r.heard}”` : '';
+    toast(`+${r.xp} XP`);
+    const good=r.score>=85, ok=r.score>=60;
+    mic.className='mic';
+    if(good){ $('dStatus').textContent= b.type==='challenge'?'Boa!':'Perfeito!'; await say(['Great!','Nice!','Perfect!','Awesome!'][Math.floor(Math.random()*4)],'en'); await sleep(400); next='advance'; }
+    else if(b.type==='challenge'){ $('dStatus').textContent='Escuta como é:'; await say(it.en,'en'); await sleep(600); next='advance'; }
+    else if(tries>=3 || (ok && tries>=2)){ $('dStatus').textContent='Tá ficando bom! Vamos seguir, ela volta depois.'; await say(it.en,'en'); await sleep(500); next='advance'; }
+    else {
+      const weak=r.words.filter(w=>w.status!=='ok').map(w=>w.word);
+      $('dStatus').textContent = weak.length? `Capricha em: ${weak.join(', ')}. Escuta de novo…` : 'Quase! Escuta de novo…';
+      await say(it.en,'en', !ok); next='retry';
+    }
+  }catch(e){ error(e.message); $('dStatus').textContent='Deu erro. Toque no microfone pra tentar de novo.'; }
+  finally{ busy=false; mic.className='mic'; }
+  // só continua se ainda estamos no mesmo exercício (o usuário pode ter pulado)
+  if(PLAN.blocks[B]!==b || b.items[I]!==it) return;
+  if(next==='advance'){ I++; showItem(); }
+  else if(next==='retry'){ listenItem(); }
+}
+$('dMic').onclick=()=>{ if(cancelPrompt) return cancelPrompt(); stopAudio(); listenItem(); };
+$('dPlay').onclick=()=>{ const it=PLAN.blocks[B].items[I]; it&&say(it.en,'en'); };
+$('dSlow').onclick=()=>{ const it=PLAN.blocks[B].items[I]; it&&say(it.en,'en',true); };
+$('dNext').onclick=()=>{ if(cancelPrompt) cancelPrompt(); stopAudio(); busy=false; I++; showItem(); };
+
+/* ---- conversa ---- */
+function orb(state, text){ $('orb').className='orb '+state; $('tStatus').textContent=text; }
+function renderSub(segs){ $('tSub').innerHTML = segs.map(s=> s.lang==='en'?`<span class="en">${s.text}</span>`:s.text).join(' '); }
+async function teacherTurn(payload, myB){
+  orb('thinking','Pensando…');
+  const fd=new FormData(); for(const [k,v] of Object.entries(payload)) fd.append(k,v);
+  const r=await (await api('/api/talk',{method:'POST',body:fd})).json();
+  if(B!==myB) return;
+  if(r.heard) $('tYou').textContent='Você: “'+r.heard+'”';
+  lastSegments=r.segments; renderSub(r.segments);
+  orb('speaking','Falando…'); await playSegments(r.segments);
+  if(B!==myB) return;
+  if(handsFree) userTurn(myB); else orb('', 'Toque em 🎤 Falar quando quiser');
+}
+async function userTurn(myB){
+  if(busy || B!==myB) return; busy=true;
+  try{
+    if(blockOver()){ busy=false; orb('','Tempo da conversa acabou!'); await say('Muito bem! Vamos para o próximo bloco.','pt'); return nextBlock(); }
+    orb('listening','Ouvindo… pode falar (português ou inglês)');
+    const blob=await record({maxMs:25000, waitMs:15000, silenceMs:1400});
+    busy=false;
+    if(B!==myB) return;
+    if(!blob){ orb('','Fiquei esperando… toque em 🎤 Falar quando quiser'); return; }
+    await teacherTurn({audio:new File([blob],'a.webm')}, myB);
+  }catch(e){ busy=false; error(e.message); orb('','Deu erro. Toque em 🎤 Falar pra tentar de novo.'); }
+}
+async function runTalk(myB){
+  $('tSub').textContent=''; $('tYou').textContent='';
+  orb('thinking','Chamando a professora…');
+  try{ await teacherTurn({text:'__start__'}, myB); }
+  catch(e){ error(e.message); orb('','Não consegui falar com o Claude. Veja a mensagem de erro.'); }
+}
+$('tMic').onclick=()=>{ if(cancelPrompt) return cancelPrompt(); stopAudio(); userTurn(B); };
+$('tAgain').onclick=()=>{ if(!busy) playSegments(lastSegments); };
+$('tHelp').onclick=async()=>{ if(cancelPrompt) cancelPrompt(); stopAudio(); busy=false; try{ await teacherTurn({text:'Não entendi. Explica em português, bem simples, e repete a frase em inglês devagar.'}, B);}catch(e){error(e.message)} };
+$('tHands').onclick=()=>{ handsFree=!handsFree; $('tHands').textContent='🎧 Mãos-livres: '+(handsFree?'ligado':'desligado'); };
+$('tType').onclick=()=>{ show($('tForm'), $('tForm').classList.contains('hide')); $('tInput').focus(); };
+$('tForm').onsubmit=async e=>{ e.preventDefault(); const t=$('tInput').value.trim(); if(!t) return; $('tInput').value=''; if(cancelPrompt) cancelPrompt(); stopAudio(); busy=false; $('tYou').textContent='Você: “'+t+'”'; try{ await teacherTurn({text:t}, B);}catch(err){error(err.message)} };
+
+/* ---- fim ---- */
+async function finishMission(){
+  clearInterval(timerInt); stopAudio();
+  try{
+    const r=await (await api('/api/mission/finish',{method:'POST'})).json();
+    $('fXp').textContent='+'+r.xp+' XP';
+    $('fStreak').textContent='🔥 '+r.streak+(r.streak===1?' dia':' dias seguidos');
+    $('fBest').textContent = r.best_phrase? `Sua melhor frase hoje: “${r.best_phrase}”` : '';
+    showScreen('done');
+    say(r.streak>1?`Parabéns! ${r.streak} dias seguidos!`:'Parabéns! Missão cumprida!','pt');
+  }catch(e){ error(e.message); loadHome(); }
+}
+
+$('startBtn').onclick=startMission;
+$('againBtn').onclick=startMission;
+$('homeBtn').onclick=loadHome;
+$('skipBtn').onclick=()=>{ if(cancelPrompt) cancelPrompt(); stopAudio(); busy=false; nextBlock(); };
+$('quitBtn').onclick=()=>{ if(confirmQuit()) { if(cancelPrompt) cancelPrompt(); stopAudio(); clearInterval(timerInt); B=PLAN.blocks.length; loadHome(); } };
+function confirmQuit(){ const el=$('quitBtn'); if(el.dataset.armed){ return true; } el.dataset.armed=1; el.textContent='Sair?'; setTimeout(()=>{ delete el.dataset.armed; el.textContent='✕'; },2500); return false; }
+document.addEventListener('keydown',e=>{
+  if(e.code!=='Space' || e.target.tagName==='INPUT' || $('mission').classList.contains('hide')) return;
+  e.preventDefault();
+  if(!$('talk').classList.contains('hide')) $('tMic').click(); else $('dMic').click();
+});
+loadHome().catch(e=>error('Servidor não respondeu: '+e.message));
+</script>
+</body>
+</html>
